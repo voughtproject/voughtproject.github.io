@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('vp-theme-winter')}catch(e){}r.setAttribute('data-theme',t==='light'?'light':'dark');new MutationObserver(function(){try{localStorage.setItem('vp-theme-winter',r.getAttribute('data-theme'))}catch(e){}}).observe(r,{attributes:true,attributeFilter:['data-theme']})})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://voughtproject.github.io/privacy">
+<title>Privacy Policy | Vought Project</title>
+<meta name="description" content="How Vought Project handles your data: the report form, IceBot, local storage and the third-party services behind the site.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-light-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f3;--ink:#0b0b0c;--mute:#6a6d72;--line:#d9d9d5;--card:#fff;--font:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--ink:#f2f2f0;--mute:#9a9da3;--line:#26282b;--card:#0a0a0b;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.btn{display:inline-block;padding:9px 18px;border-radius:2px;font-weight:600;font-size:.82rem;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;white-space:nowrap}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;text-decoration:none}
+.brand img{height:24px;width:auto}
+html:not([data-theme=dark]) .brand img{filter:invert(1)}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .brand img{filter:none}}
+nav .r{display:flex;align-items:center;gap:24px;font-size:.88rem;font-weight:500;color:var(--mute)}
+nav .r a.t{text-decoration:none}nav .r a.t:hover{color:var(--ink)}
+@media(max-width:560px){nav .r a.t{display:none}}
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding:56px 0 8px;align-items:start}
+.toc{position:sticky;top:88px;font-size:.84rem}
+.toc b{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:10px}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:1px solid var(--line);color:var(--mute);text-decoration:none;line-height:1.4}
+.toc a:hover{color:var(--ink);border-left-color:var(--ink)}
+@media(max-width:860px){.doc{grid-template-columns:1fr;gap:28px;padding-top:36px}.toc{position:static}.toc a{display:inline-block;border:0;padding:3px 12px 3px 0}}
+.crumb{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:12px}
+h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:12px}
+.meta{font-size:.84rem;color:var(--mute);margin:0 0 28px}
+.lead{font-size:1.05rem;color:var(--mute);max-width:60ch;margin:0 0 28px}
+article h2{font-size:1.35rem;margin:44px 0 12px;padding-top:28px;border-top:1px solid var(--line)}
+article h2.first{margin-top:0;padding-top:0;border-top:0}
+article h3{font-size:1rem;margin:22px 0 6px}
+article p{color:var(--mute);margin:0 0 1em;max-width:68ch}
+article ul{margin:0 0 1.2em;padding-left:1.2em;color:var(--mute);max-width:68ch}
+article li{margin:0 0 .5em}
+article li::marker{color:var(--ink)}
+article strong,article b{color:var(--ink);font-weight:700}
+article a{text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-weight:600}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;padding:1px 6px;border-radius:2px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.box{border:1px solid var(--ink);border-radius:4px;background:var(--card);padding:18px 22px;margin:0 0 28px;max-width:68ch}
+.box b{display:block;margin-bottom:6px;font-size:.95rem}
+.box p,.box ul{margin-bottom:0}.box ul{margin-top:8px}
+.box.soft{border-color:var(--line)}
+.tblwrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--line);border-radius:4px;background:var(--card);max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--mute)}
+th{color:var(--ink);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.btn.ghost{background:transparent;color:var(--ink)}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:40px 0 48px;font-size:.88rem;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer .copyright{margin:10px 0 0;display:grid;gap:2px;line-height:1.45}
+footer .copyright p{margin:0;max-width:none}
+footer .copyright .disc{max-width:520px;margin-top:10px;font-size:.78rem;line-height:1.5}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:8px 24px;flex-wrap:wrap;align-content:flex-start}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media(max-width:700px){.wrap{padding:0 20px}footer .wrap{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vpout .3s ease both}
+::view-transition-new(root){animation:vpin .4s ease .1s both}
+@keyframes vpout{to{opacity:0;filter:blur(12px)}}
+@keyframes vpin{from{opacity:0;filter:blur(14px)}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+:root[data-theme=dark]{--bg:#000;--ink:#f2f2f0;--mute:#9a9da3;--line:#26282b;--card:#0a0a0b;color-scheme:dark}
+html[data-theme=dark] .brand img{filter:none}
+#tg{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:20;width:54px;height:54px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+#tg{box-shadow:0 6px 18px rgba(0,0,0,.28);transition:scale .2s}#tg:hover{scale:1.06}
+@media(max-width:900px){#tg{width:48px;height:48px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="/"><img src="assets/logo.png" alt="">Vought Project</a>
+ <div class="r"><a class="t" href="/">Home</a><a class="t" href="/wiki">Wiki</a><a class="btn" href="https://patreon.com/VoughtProject" target="_blank" rel="noopener noreferrer">Support us</a></div>
+</div></nav>
+<main class="wrap"><div class="doc">
+<aside class="toc" aria-label="On this page"><b>On this page</b><a href="#summary">The short version</a><a href="#rom">Our ROMs and modules</a><a href="#collect">What we collect and why</a><a href="#device-id">Device ID, recovery link and bans</a><a href="#iceBot">IceBot</a><a href="#local">What stays in your browser</a><a href="#third">Services we rely on</a><a href="#use">How we use and keep your data</a><a href="#rights">Your choices</a><a href="#kids">Children</a><a href="#changes">Changes to this policy</a><a href="#contact">Contact us</a></aside>
+<article>
+<div class="crumb">Legal</div>
+<h1>Privacy Policy</h1>
+<p class="meta">Last updated December 16, 2026</p>
+<p class="lead">What we collect, what we do not, and what stays on your own device. We keep it short because there is not much to say.</p>
+<h2 id="summary" class="first">The short version</h2>
+<div class="box"><b>In plain words</b><ul>
+<li>You can read this whole site, the wiki and the downloads without an account, and we do not run ads or analytics trackers.</li>
+<li>The ROMs themselves do not phone home to us. Nothing in a Vought Project build sends your usage, contacts, messages or location to our servers.</li>
+<li>We only receive personal details that you choose to send: a bug report, a reply to it, or a question you type into IceBot.</li>
+<li>Reports are tied to your browser by a random device ID, not by your IP address or your phone's hardware IDs.</li>
+<li>We never sell your data, and we never ask for passwords, ID documents or payment details.</li></ul></div>
+<p>This page explains what Vought Project (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) handles when you use the website, the report form, IceBot and the wiki, and what stays on your own device. It does not cover the websites we link to. Those have their own policies.</p>
+<h2 id="rom">Our ROMs and modules</h2>
+<p>Vought Project builds are custom One UI based ROMs for the Galaxy A51 (A515F), A12 (A127X) and A35 (A356E), plus optional modules such as WinterHide and the 0.5x Camera Hotfix. We do not add analytics, advertising or telemetry that reports back to us.</p>
+<p>If you sign in to Google services, install apps, or flash a module, those apps and modules follow their own privacy policies. We cannot see or control what they collect. Samsung and Google services that are already part of the stock firmware keep behaving the way Samsung and Google built them.</p>
+<p>Crash logs and diagnostics are never uploaded automatically by us. If you attach a log to a report or post it in our chats, you are choosing to share it, so look through it first for anything personal.</p>
+<h2 id="collect">What we collect and why</h2>
+<p>All of this is data you submit yourself. Nothing here is collected in the background, apart from the device ID described below.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Where</th><th>What we receive</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Report form</td><td>Your Telegram or Discord username, device, edition, report type, your message, an optional email address and a random device ID.</td><td>To read, reproduce and answer your bug report, feedback or suggestion, and to contact you if you ask us to.</td></tr>
+<tr><td>Team replies</td><td>The reply we write to your report and its status (for example received, in progress, fixed).</td><td>So you can see the answer under &ldquo;Your reports&rdquo; on this site.</td></tr>
+<tr><td>IceBot</td><td>The question you type, up to your last 8 messages in that chat, and the wiki passages matched to your question.</td><td>To generate an answer and keep a follow-up question in context.</td></tr>
+<tr><td>Bans</td><td>The device ID, the date, how long the ban lasts and an optional reason.</td><td>To stop abuse and spam of the report form.</td></tr>
+<tr><td>Team sign-in</td><td>Staff email address and sign-in session.</td><td>Only for the people who manage reports and news. Visitors never need this.</td></tr>
+</tbody></table></div>
+<p>We never ask for passwords, government IDs, phone numbers, home addresses, payment card or bank details, or your device's IMEI or serial number. Please do not put any of that into a report or into IceBot.</p>
+<h2 id="device-id">Device ID, recovery link and bans</h2>
+<p>When you send a report, your browser creates a random identifier and stores it in this site's local storage. It is sent with your report. It is not derived from your IP address, your phone, your name or your accounts, and it does not link you across other websites.</p>
+<p>We use it for three things:</p>
+<ul><li>showing you your own reports and our replies in this browser;</li>
+<li>spotting repeat spam from the same browser;</li>
+<li>applying a ban, which targets that identifier and not your IP address. Other people on your network are not affected.</li></ul>
+<p>Your <strong>recovery link</strong> and <strong>report codes</strong> are what let you get your reports back on another browser. Treat them like a password: anyone who has a code can open the reports linked to it. If you clear your browser data you lose the device ID, so keep the recovery link if you want to keep access to your replies.</p>
+<p>Staff see the device ID as a short tag and use it to group reports from the same browser. They do not see your IP address through the report form.</p>
+<h2 id="iceBot">IceBot</h2>
+<p>IceBot is the help assistant on the wiki. When you ask it something, your question, up to your last 8 messages and the wiki text it matched are sent to our backend, and the answer is generated by an AI model there. If the AI is unavailable, IceBot falls back to showing the matching wiki text from your own browser.</p>
+<ul><li>Do not type personal information, passwords, account details or private logs into IceBot.</li>
+<li>Answers can be wrong or out of date. For anything that could affect your device, follow the wiki guide for your phone.</li>
+<li>IceBot is not a person. For a real answer, use Telegram, Discord or the report form.</li></ul>
+<h2 id="local">What stays in your browser</h2>
+<p>We do not use tracking cookies or advertising identifiers. The site stores a few small items in your browser's local storage so it can work. They never leave your device except where described above.</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Item</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Theme</td><td>Remembers your light or dark mode choice.</td></tr>
+<tr><td>Device ID</td><td>The random ID described above. Sent with your reports.</td></tr>
+<tr><td>Report codes</td><td>Lets &ldquo;Your reports&rdquo; show your own submissions and replies.</td></tr>
+<tr><td>Send timing</td><td>Remembers when you last sent a report, to limit spam.</td></tr>
+<tr><td>Seen replies</td><td>Marks which team replies you have already read.</td></tr>
+<tr><td>Banner dismissed</td><td>Remembers that you closed a site announcement.</td></tr>
+<tr><td>Support notice</td><td>Remembers that you have seen the Patreon notice, so it is not shown again.</td></tr>
+</tbody></table></div>
+<p>You can delete all of it any time through your browser's site settings. The site keeps working, but you will lose access to your report list until you use a recovery link.</p>
+<h2 id="third">Services we rely on</h2>
+<p>We do not control these services and cannot speak for their data practices. When you use them, their policies apply.</p>
+<ul>
+<li><strong>Website hosting.</strong> The site is served from GitHub Pages. GitHub, like any host, can see technical request data such as your IP address and browser details.</li>
+<li><strong>Google Fonts.</strong> The site loads its Montserrat typeface from Google Fonts, which means your browser contacts Google's font servers when a page loads.</li>
+<li><strong>Backend.</strong> Reports, replies, news posts, bans and the IceBot function run on Supabase, a managed database and functions provider.</li>
+<li><strong>Patreon.</strong> The &ldquo;Support us&rdquo; links go to Patreon. Pledges, logins and payment details are handled only by Patreon. We never see your card details.</li>
+<li><strong>Telegram and Discord.</strong> Our community chats are on those platforms. Anything you post there is public to the group and handled under their terms.</li>
+<li><strong>Download and tool hosts.</strong> ROM files, patched vbmeta files and tools are served from third-party hosts such as Pixeldrain, Google Drive, GitHub and SamFW. They may log your IP address and may show their own ads or cookies.</li>
+</ul>
+<h2 id="use">How we use and keep your data</h2>
+<p>We use what you send only to run the project: reproduce and fix bugs, reply to you, keep the report form usable, and moderate abuse. We do not sell, rent or trade your information, and we do not use it for advertising or profiling.</p>
+<p>Reports are kept for as long as they are useful for tracking a bug, and removed when they no longer are. Ban records are kept while the ban is relevant. If you want something removed sooner, ask us (see below) and we will delete it where we can.</p>
+<p>Access to the report inbox is limited to the team members who need it. No system is perfectly secure, so we cannot promise absolute security, but we limit what we collect so there is less to lose.</p>
+<h2 id="rights">Your choices</h2>
+<ul>
+<li>Use the site without ever sending us anything. Browsing and the wiki need no account.</li>
+<li>Leave the email field in the report form empty. It is optional, and we can still reply under &ldquo;Your reports&rdquo;.</li>
+<li>Ask us to see, correct or delete a report you sent, or to remove your username from it. Send us the report code or tell us roughly when you sent it.</li>
+<li>Clear this site's local storage at any time from your browser.</li>
+<li>Skip IceBot if you do not want your question processed by an AI model.</li></ul>
+<p>Depending on where you live, you may have extra legal rights over your personal data. We will respect them to the extent they apply to a small volunteer project.</p>
+<h2 id="kids">Children</h2>
+<p>The site and our ROMs are meant for people who are old enough to modify their own phone and accept the risks. We do not knowingly collect personal information from children. If a child has sent us personal details, contact us and we will delete them.</p>
+<h2 id="changes">Changes to this policy</h2>
+<p>If we add a feature that changes what we collect, we will update this page and the date at the top. The latest version always lives at this address.</p>
+<h2 id="contact">Contact us</h2>
+<p>Questions, or want something deleted? Reach us on Telegram or Discord, or send a message through the report form on the home page and say it is about privacy. Please do not post private information in a public chat.</p>
+<div class="btns"><a class="btn" href="https://t.me/+5hAGb7ResENiZDZk" target="_blank" rel="noopener noreferrer">Telegram</a><a class="btn ghost" href="/#report">Report form</a><a class="btn ghost" href="/disclaimer">Read the disclaimer</a></div>
+
+</article>
+</div></main>
+<footer><div class="wrap">
+ <div><div class="brand"><img src="assets/logo.png" alt="">Vought Project</div><div class="copyright"><p>&copy; 2026 Vought Project. All rights reserved.</p><p>&copy; 2025 &ndash; 2026 TheBlackWereWolf. All rights reserved.</p><p class="disc">Vought Project is an independent community project. It is not affiliated with, endorsed by or sponsored by Samsung or Google. Samsung, Galaxy, One UI and Android are trademarks of their respective owners.</p></div></div>
+ <ul><li><a href="/devices">Devices</a></li><li><a href="/wiki">Wiki</a></li><li><a href="https://t.me/+5hAGb7ResENiZDZk" target="_blank" rel="noopener noreferrer">Telegram</a></li><li><a href="https://patreon.com/VoughtProject" target="_blank" rel="noopener noreferrer">Patreon</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/disclaimer">Disclaimer</a></li></ul>
+</div></footer>
+<button id="tg" type="button" aria-label="Toggle dark mode"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<div id="wipe" aria-hidden="true" style="position:fixed;inset:0;z-index:102;pointer-events:none;visibility:hidden"></div>
+<script>(function(){var r=document.documentElement,wipe=document.getElementById('wipe'),btn=document.getElementById('tg'),busy=false,BG={light:'#f5f5f3',dark:'#000'};
+btn.addEventListener('click',function(){if(busy)return;var next=r.getAttribute('data-theme')==='dark'?'light':'dark';
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!wipe.animate){r.setAttribute('data-theme',next);return}
+busy=true;var b=btn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+var c0='circle(0px at '+x+'px '+y+'px)',c1='circle('+rad+'px at '+x+'px '+y+'px)',o={duration:650,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'};
+wipe.style.background=BG[next];wipe.style.visibility='visible';
+var a=wipe.animate([{clipPath:c0},{clipPath:c1}],o);a.onfinish=function(){r.setAttribute('data-theme',next);var z=wipe.animate([{clipPath:c1},{clipPath:c0}],o);z.onfinish=function(){wipe.style.visibility='hidden';a.cancel();z.cancel();busy=false}}})})()</script>
+<!-- holiday-theme:start (delete this block after the season) -->
+<style>
+body>nav{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+#xSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#xToggle{justify-self:start;font:600 .8rem var(--font);padding:8px 14px;margin-top:14px;background:none;border:1px solid currentColor;border-radius:2px;color:inherit;cursor:pointer}
+</style>
+<script>
+(function(){
+
+/* snow resting on the header logo, traced from the real letter and icon shapes */
+(function(){
+var brand=document.querySelector('nav .brand');if(!brand)return;
+var S=4,P=10,cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');brand.style.position='relative';
+function draw(){
+ cv.remove();var r=brand.getBoundingClientRect();if(!r.width)return;
+ var W=Math.ceil(r.width)+P*2,H=Math.ceil(r.height)+P*2,m=document.createElement('canvas'),q=m.getContext('2d',{willReadFrequently:true});
+ m.width=W*S;m.height=H*S;q.scale(S,S);
+ var cs=getComputedStyle(brand),rg=document.createRange();q.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+ brand.childNodes.forEach(function(t){if(t.nodeType!==3)return;for(var i=0;i<t.length;i++){var ch=t.data[i];if(!ch.trim())continue;rg.setStart(t,i);rg.setEnd(t,i+1);
+  var b=rg.getBoundingClientRect(),k=q.measureText(ch),a=k.fontBoundingBoxAscent,d=k.fontBoundingBoxDescent;q.fillText(ch,b.left-r.left+P,b.top-r.top+P+(b.height-a-d)/2+a)}});
+ var img=brand.querySelector('img');if(img&&img.naturalWidth){var ib=img.getBoundingClientRect();q.drawImage(img,ib.left-r.left+P,ib.top-r.top+P,ib.width,ib.height)}
+ var px;try{px=q.getImageData(0,0,m.width,m.height).data}catch(e){return}
+ var top=[];for(var x=0;x<m.width;x++){top[x]=null;for(var y=0;y<m.height;y++)if(px[(y*m.width+x)*4+3]>110){top[x]=y;break}}
+ cv.width=m.width;cv.height=m.height;cv.style.cssText='position:absolute;left:'+-P+'px;top:'+-P+'px;width:'+W+'px;height:'+H+'px;pointer-events:none';
+ var g=cv.getContext('2d');
+ function cap(a,b){var n=b-a;if(n<S*1.5)return;var up=[],lo=[];
+  for(var x=a;x<=b;x++){var s=0,c=0;for(var j=-8;j<=8;j++){var v=top[x+j];if(v!=null&&x+j>=a&&x+j<=b){s+=v;c++}}
+   var y=s/c,e=Math.pow(Math.sin(Math.PI*(x-a+1)/(n+2)),.28),lump=1+.16*Math.sin(x/13)+.1*Math.sin(x/4.1+2);
+   up.push([x,y-2.6*S*e*lump]);lo.push([x,y+S*(.15+.45*e*Math.max(0,Math.sin(x/7.7+1)))])}
+  g.beginPath();up.concat(lo.reverse()).forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();
+  var lowest=Math.max.apply(null,lo.map(function(p){return p[1]})),f=g.createLinearGradient(0,lowest-5*S,0,lowest);f.addColorStop(0,'#fff');f.addColorStop(1,'#d3e2f1');
+  g.lineJoin='round';g.strokeStyle='rgba(84,112,145,.75)';g.lineWidth=S*.65;g.stroke();g.fillStyle=f;g.fill()}
+ /* one cap per ledge: break at gaps and at sharp height changes */
+ var st=null;for(var x=0;x<=m.width;x++){var v=x<m.width?top[x]:null;
+  if(st!==null&&(v==null||Math.abs(v-top[x-1])>S*1.6)){cap(st,x-1);st=null}
+  if(st===null&&v!=null)st=x}
+ brand.appendChild(cv)}
+document.fonts.load('800 15px Montserrat').then(draw,draw);document.fonts.ready.then(draw);
+var im=brand.querySelector('img');im&&im.addEventListener('load',draw);addEventListener('load',draw);addEventListener('resize',draw);
+})();
+var c=document.createElement('canvas');c.id='xSnow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+var g=c.getContext('2d'),W,H,F=[],raf=0,last=0,base=0,storm=0;
+function R(a,b){return a+Math.random()*(b-a)}
+/* tiny lopsided grains, drawn once each */
+function sprite(dk){var o=document.createElement('canvas');o.width=o.height=16;var q=o.getContext('2d');q.beginPath();
+ for(var k=0;k<6;k++){var a=k*1.047+R(-.3,.3),r=R(3.5,7);q.lineTo(8+Math.cos(a)*r,8+Math.sin(a)*r)}
+ q.closePath();q.fillStyle=dk?'#fff':'#4a7099';q.fill();return o}
+var S={d:[],l:[]};for(var i=0;i<8;i++){S.d.push(sprite(1));S.l.push(sprite(0))}
+/* z is depth: far grains are smaller, slower and fainter */
+function flake(y){var z=Math.random();z*=z;return{x:R(0,W),y:y,z:z,s:1.8+z*3.4,v:18+z*40,p:R(0,6),i:Math.random()*8|0}}
+function tick(t){var dt=Math.min((t-last)/1000,.05)||0;last=t;g.clearRect(0,0,W,H);
+ var p=true?Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-H))):0;
+ storm+=(p-storm)*Math.min(1,dt*2);
+ var want=Math.round(base*(1+storm*2.5));while(F.length<want)F.push(flake(-R(8,H*.5)));if(F.length>want)F.length=want;
+ var gust=storm*storm*190+Math.pow(Math.max(0,Math.sin(t/4300)*Math.sin(t/2900)),2)*70,set=document.documentElement.getAttribute('data-theme')==='dark'?S.d:S.l;
+ for(var j=0;j<F.length;j++){var f=F[j];f.y+=f.v*(1+storm*2.6)*dt;f.x+=(Math.sin(t/1600+f.p)*7+gust*(.4+f.z))*dt;
+  if(f.y>H+8)F[j]=f=flake(-8);if(f.x>W+8)f.x=-8,f.y=R(0,H);if(f.x<-8)f.x=W+8;
+  g.globalAlpha=set===S.l?.65+f.z*.35:.4+f.z*.5;var z=set===S.l?f.s*1.35:f.s;g.drawImage(set[f.i],f.x,f.y,z,z)}
+ raf=requestAnimationFrame(tick)}
+function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+ F=[];base=Math.min(160,W/8|0);for(var i=0;i<base;i++)F.push(flake(R(0,H)))}
+var on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{var v=localStorage.getItem('vp-snow');if(v)on=v==='1'}catch(e){}
+var btn=document.createElement('button'),foot=document.querySelector('footer');btn.id='xToggle';btn.type='button';
+function apply(){cancelAnimationFrame(raf);last=0;g.clearRect(0,0,W,H);if(on)raf=requestAnimationFrame(tick);btn.textContent=on?'Turn snow off':'Turn snow on'}
+btn.onclick=function(){on=!on;try{localStorage.setItem('vp-snow',on?'1':'0')}catch(e){}apply()};
+if(foot)(foot.querySelector('.copyright')||foot).appendChild(btn);
+addEventListener('resize',size);
+size();apply();
+})();
+</script>
+<!-- holiday-theme:end -->
+</body>
+</html>
