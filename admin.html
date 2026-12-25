@@ -2530,16 +2530,16 @@ var S={d:[],l:[]};for(var i=0;i<8;i++){S.d.push(sprite(1));S.l.push(sprite(0))}
 function flake(y){var z=Math.random();z*=z;return{x:R(0,W),y:y,z:z,s:1.8+z*3.4,v:18+z*40,p:R(0,6),i:Math.random()*8|0}}
 function tick(t){var dt=Math.min((t-last)/1000,.05)||0;last=t;g.clearRect(0,0,W,H);
  var p=true?Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-H))):0;
- storm+=(p-storm)*Math.min(1,dt*2);
- var want=Math.round(base*(1+storm*2.5));while(F.length<want)F.push(flake(-R(8,H*.5)));if(F.length>want)F.length=want;
+ storm+=(p-storm)*Math.min(1,dt*.8);
+ var want=Math.round(base*(1+storm*2.5));while(F.length<want)F.push(flake(-R(8,H*.5)));
  var gust=storm*storm*190+Math.pow(Math.max(0,Math.sin(t/4300)*Math.sin(t/2900)),2)*70,set=document.documentElement.getAttribute('data-theme')==='dark'?S.d:S.l;
  for(var j=0;j<F.length;j++){var f=F[j];f.y+=f.v*(1+storm*2.6)*dt;f.x+=(Math.sin(t/1600+f.p)*7+gust*(.4+f.z))*dt;
-  if(f.y>H+8)F[j]=f=flake(-8);if(f.x>W+8)f.x=-8,f.y=R(0,H);if(f.x<-8)f.x=W+8;
+  if(f.y>H+8){if(F.length>want){F.splice(j--,1);continue}F[j]=f=flake(-8)}if(f.x>W+8)f.x=-8;if(f.x<-8)f.x=W+8;
   g.globalAlpha=set===S.l?.65+f.z*.35:.4+f.z*.5;var z=set===S.l?f.s*1.35:f.s;g.drawImage(set[f.i],f.x,f.y,z,z)}
  raf=requestAnimationFrame(tick)}
 function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
  F=[];base=Math.min(160,W/8|0);for(var i=0;i<base;i++)F.push(flake(R(0,H)))}
-var on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+var on=true;
 try{var v=localStorage.getItem('vp-snow');if(v)on=v==='1'}catch(e){}
 var btn=document.createElement('button'),foot=document.querySelector('footer');btn.id='xToggle';btn.type='button';
 function apply(){cancelAnimationFrame(raf);last=0;g.clearRect(0,0,W,H);if(on)raf=requestAnimationFrame(tick);btn.textContent=on?'Turn snow off':'Turn snow on'}
