@@ -2333,7 +2333,7 @@ e.preventDefault();e.stopImmediatePropagation();location.href=to},true)</script>
 <!-- holiday-theme:start (delete this block after the season) -->
 <style>
 body>nav{background:color-mix(in srgb,var(--bg) 88%,transparent)}
-#xSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#xSnow{position:fixed;top:0;left:0;width:100%;height:100%;height:100lvh;pointer-events:none;z-index:9}
 #xToggle{justify-self:start;font:600 .8rem var(--font);padding:8px 14px;margin-top:14px;background:none;border:1px solid currentColor;border-radius:2px;color:inherit;cursor:pointer}
 </style>
 <script>
@@ -2389,8 +2389,10 @@ function tick(t){var dt=Math.min((t-last)/1000,.05)||0;last=t;g.clearRect(0,0,W,
   if(f.y>H+8){if(F.length>want){F.splice(j--,1);continue}F[j]=f=flake(-8)}if(f.x>W+8)f.x=-8;if(f.x<-8)f.x=W+8;
   g.globalAlpha=set===S.l?.65+f.z*.35:.4+f.z*.5;var z=set===S.l?f.s*1.35:f.s;g.drawImage(set[f.i],f.x,f.y,z,z)}
  raf=requestAnimationFrame(tick)}
-function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
- F=[];base=Math.min(160,W/8|0);for(var i=0;i<base;i++)F.push(flake(R(0,H)))}
+var lastW=0;
+/* phone toolbars fire resize while scrolling: keep the flakes unless the width really changes */
+function size(){var d=Math.min(devicePixelRatio||1,2),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
+ if(W===lastW)return;lastW=W;F=[];base=Math.min(160,W/8|0);for(var i=0;i<base;i++)F.push(flake(R(0,H)))}
 var on=true;
 try{var v=localStorage.getItem('vp-snow');if(v)on=v==='1'}catch(e){}
 var btn=document.createElement('button'),foot=document.querySelector('footer');btn.id='xToggle';btn.type='button';
