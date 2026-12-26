@@ -2346,6 +2346,17 @@ e.preventDefault();e.stopImmediatePropagation();location.href=to},true)</script>
 #wiki .kcard:hover i{background:var(--ink);color:var(--card)}
 @media(prefers-reduced-motion:reduce){#wiki .kcard{transition:none;transform:none!important}}
 </style>
+<style>
+#wiki #kdev button,#wiki .kcard,#wiki .kcard i{border-radius:2px}
+#wiki #kdev button{transition:background-color .2s,color .2s,border-color .2s;animation:in .45s ease backwards}
+#wiki #kdev button:hover{border-color:var(--ink)}
+#wiki .khead{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);animation:in .4s ease backwards}
+#wiki .khead span{font-size:.75rem;font-weight:600;padding:2px 8px;border:1px solid var(--line);border-radius:2px}
+#wiki .kcard{animation:in .45s ease backwards}
+#wiki .kcard i{transition:background-color .2s,color .2s}
+#kout.kgo{animation:out .18s ease forwards;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#wiki #kdev button,#wiki .khead,#wiki .kcard,#kout.kgo{animation:none}}
+</style>
 <script>
 (function(){
  var API='https://kn.longuirom.workers.dev/kernels',$=function(i){return document.getElementById(i)},data,dev,ch='main';
@@ -2356,20 +2367,21 @@ e.preventDefault();e.stopImmediatePropagation();location.href=to},true)</script>
  function list(title,files){
   if(!files)return;
   var grid=el('div');grid.className='kgrid';
-  Object.keys(files).forEach(function(k){var f=files[k],card=el('a'),text=el('span'),go=el('i','↓');
+  Object.keys(files).forEach(function(k,n){var f=files[k],card=el('a'),text=el('span'),go=el('i','↓');
    var m=f.filename.match(/_(\d\d)(\d\d)(\d\d)[_-]/),ext=f.filename.split('.').pop().toUpperCase();
    var meta=m?new Date(2000+ +m[1],m[2]-1,+m[3]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):ext+' file';
-   card.className='kcard';card.href=API+'/'+encodeURIComponent(f.id)+'?filename='+encodeURIComponent(f.filename);card.title=f.filename;
+   card.className='kcard';card.style.animationDelay=Math.min(n*45,360)+'ms';card.href=API+'/'+encodeURIComponent(f.id)+'?filename='+encodeURIComponent(f.filename);card.title=f.filename;
    go.setAttribute('aria-hidden','true');text.append(el('b',names[k]||k),el('small',meta));card.append(text,go);grid.appendChild(card)});
-  $('kout').append(el('h2',title),grid);
+  var h=el('h2',title),c=el('span',String(Object.keys(files).length));h.className='khead';h.appendChild(c);$('kout').append(h,grid);
  }
  function render(){
   var builds=(data.kernels[dev]||{})[ch];$('kout').textContent='';
   $('kstatus').textContent=builds?(ch==='test'?'Test builds may be unstable. Keep a backup.':''):'No builds here yet.';
   list('Kernels',builds);list('Manager apps',data.apps);list('Modules',data.modules);list('Tools',data.tools);
  }
- $('kbar').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b||!data)return;ch=b.dataset.k;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()});
- $('kdev').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;dev=b.dataset.d;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()});
+ var t;function swap(){var o=$('kout');o.classList.add('kgo');$('kstatus').textContent='';clearTimeout(t);t=setTimeout(function(){o.classList.remove('kgo');render()},180)}
+ $('kbar').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b||!data)return;ch=b.dataset.k;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});swap()});
+ $('kdev').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;dev=b.dataset.d;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});swap()});
  fetch(API).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;Object.keys(j.kernels).forEach(function(d,i){var n=devices[d]||d,c=el('button');c.type='button';c.dataset.d=d;c.setAttribute('aria-pressed',i===0);c.append(el('b',n),el('small',d));$('kdev').appendChild(c);if(!i)dev=d});render()})
  .catch(function(){$('kstatus').textContent='Couldn’t load the files. Reload the page to try again.'});
 })();
