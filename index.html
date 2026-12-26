@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){function g(){if(window.PG)return;var h=location.hash,m=h.match(/^#wiki(?:\/(.*))?$/);if(h==='#admin')location.replace('/admin');else if(h==='#devices')location.replace('/devices');else if(m)location.replace('/wiki'+(m[1]?'#'+m[1]:''))}g();addEventListener('hashchange',g)})()</script>
-<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('vp-theme-winter')}catch(e){}r.setAttribute('data-theme',t==='light'?'light':'dark');new MutationObserver(function(){try{localStorage.setItem('vp-theme-winter',r.getAttribute('data-theme'))}catch(e){}}).observe(r,{attributes:true,attributeFilter:['data-theme']})})()</script>
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('vp-theme')}catch(e){}r.setAttribute('data-theme',t==='dark'?'dark':'light');new MutationObserver(function(){try{localStorage.setItem('vp-theme',r.getAttribute('data-theme'))}catch(e){}}).observe(r,{attributes:true,attributeFilter:['data-theme']})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vought Project: One UI ROMs for Galaxy A51, A12, A35</title>
 <meta name="google-site-verification" content="YRDWmhSj_2ncZBUr7t7MiWuCvAWtvrR8RQCQq9S0BZQ" />
@@ -1161,6 +1161,7 @@ summary::after{transition:transform .42s cubic-bezier(.3,.7,.2,1)!important}
 @keyframes vpout{to{opacity:0;filter:blur(12px)}}
 @keyframes vpin{from{opacity:0;filter:blur(14px)}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.warn .sub{margin:10px 0 4px;padding-left:1.3em}.warn .sub li{padding:3px 0}
 </style>
 <style id="hm">#devices{display:none!important}</style>
 <style>
@@ -1217,7 +1218,7 @@ summary::after{transition:transform .42s cubic-bezier(.3,.7,.2,1)!important}
 <header class="hero" id="top"><div class="wrap">
  <div class="top">
   <div class="intro"><h1 id="ttl" aria-label="Vought Project"><span id="tw" aria-hidden="true">VOUGHT
-PROJECT.</span><span class="bar" aria-hidden="true"></span></h1><p class="tag">Making your device <strong>Stronger, Smarter & Better.</strong></p><div class="cta"><a class="btn solid" href="/devices">Choose your device</a><a class="btn ghost" href="/wiki" data-wiki="overview">Read the wiki</a></div><p style="margin:22px 0 0;font-size:.9rem;font-weight:600;color:var(--ink)">Happy holidays from the Vought Project team.</p></div>
+PROJECT.</span><span class="bar" aria-hidden="true"></span></h1><p class="tag">Making your device <strong>Stronger, Smarter & Better.</strong></p><div class="cta"><a class="btn solid" href="/devices">Choose your device</a><a class="btn ghost" href="/wiki" data-wiki="overview">Read the wiki</a></div></div>
   <img class="logo" src="assets/logo.png" alt="Vought Project logo">
  </div>
 </div></header>
@@ -1306,19 +1307,19 @@ PROJECT.</span><span class="bar" aria-hidden="true"></span></h1><p class="tag">M
 <script>
 var BAN_A51_CRYBON="assets/banner-a51-crybon.webp?v=41";
 var BAN_A51_SATURN="assets/banner-a51-saturn.webp";
+var BAN_A51_OBSIDIAN="assets/banner-a51-obsidian.webp";
 var BAN_A51_CRYSTAL="assets/banner-a51-crystal.webp";
 var BAN12="assets/banner-a12-standard.webp";
 var BAN_A12_CRYSTAL="assets/banner-a12-crystal.webp";var BAN35="assets/banner-a35-standard.webp";
 var BAN_A35_CRYBON="assets/banner-a35-crybon.webp?v=3";var BAN_A12_CRYBON="assets/banner-a12-crybon.webp?v=1";var BAN_A12_SATURN="assets/banner-a12-saturn.webp?v=1";
 var BAN_A35_CRYSTAL="assets/banner-a35-crystal.webp?v=2";var BAN="assets/banner-a51-standard.webp";
-var BAN_A51_VANILLA="assets/banner-a51-vanilla.webp";
 var BAN_A51_UN1CA="assets/banner-a51-un1ca.webp";
 var BAN_A51_CUPID="assets/banner-a51-cupid.webp";
 var BAN_A12_VANILLA="assets/banner-a12-vanilla.webp";
 var BAN_A12_CUPID="assets/banner-a12-cupid.webp";
 var BAN_A35_VEXT="assets/banner-a35-vext.webp";
 var D={
- a51:{name:"A51",eds:[["STANDARD","One UI 8.5","3.0.0",false],["CRYBON","One UI 9.0","4.1.0",true],["SATURN","One UI 9.0","1.0.0",true]],legacy:[["VANILLA","One UI 7.0"],["UN1CA","One UI 8.0",null,true],["CUPID","One UI 8.5"],["CRYSTAL","One UI 8.5",null,true]]},
+ a51:{name:"A51",eds:[["STANDARD","One UI 8.5","3.0.0",false],["CRYBON","One UI 9.0","4.1.0",true],["SATURN","One UI 9.0","1.0.0",true],["OBSIDIAN","One UI 7.0","2.0.0",false]],legacy:[["UN1CA","One UI 8.0",null,true],["CUPID","One UI 8.5"],["CRYSTAL","One UI 8.5",null,true]]},
  a12f:{name:"A12s",eds:[["STANDARD","One UI 8.5","3.0.0",false],["CRYBON","One UI 9.0","4.1.0",true],["SATURN","One UI 9.0","1.0.0",true]],legacy:[["VANILLA","One UI 7.0"],["CUPID","One UI 8.5"],["CRYSTAL","One UI 8.5",null,true]]},
  a35:{name:"A35",eds:[["STANDARD","One UI 8.5","3.0.0",true],["CRYBON","One UI 9.0","4.1.0",true]],legacy:[["VANILLA EXTENDED","One UI 8.0"],["CRYSTAL","One UI 8.5",null,true]]},
  "9611":{name:"Exynos 9611",eds:[],legacy:[["EXYNOS 9611","F41, M21, M31n, M31s"]]}
@@ -1423,7 +1424,6 @@ document.getElementById('panel').addEventListener('click',function(ev){var b=ev.
  var WH_URL='https://github.com/xv2ice/WinterHide/releases/tag/v1.0.0';
  var COMMON_NOTES=['No one is allowed to use this base without permission.','If TWRP shows a system_root error, ignore it.','A clean flash is required.','The system partition is read-only.','The ROM needs time to settle after the first boot.'];
  var CREDITS='<p class="cr"><strong>XV2ICE</strong> is the owner and main developer of Vought Project.</p><p class="cr"><strong>Thank you to everyone</strong> who helped bring it to life: kernel development, patches and bug fixes, testing and bug reports, marketing, banner and graphic design, and everyone who shared feedback and support along the way.</p>';
- var CREDITS_A51_CRYBON='<p class="cr"><strong>XV2ICE</strong> is the owner and main developer of Vought Project.</p><p class="cr"><strong>Freddel15</strong> added mods and further features to this release.</p><p class="cr"><strong>Thank you to everyone</strong> who helped bring it to life: kernel development, patches and bug fixes, testing and bug reports, marketing, banner and graphic design, and everyone who shared feedback and support along the way.</p>';
  var DL='https://dl.voughtproject.workers.dev/dl/'; /* worker base url, keep the trailing /dl/ */
  var EI={
   'a51|STANDARD':{
@@ -1443,7 +1443,6 @@ document.getElementById('panel').addEventListener('click',function(ev){var b=ev.
    notes:COMMON_NOTES.concat(['If you have problems with Portrait mode, spoof the device to A51 using the {WH}.'])
   },
   'a51|CRYBON':{
-   credits:CREDITS_A51_CRYBON,
    spec:[['Release','Version 4.1 Stable'],['Base','Galaxy A57 5G (One UI 9.0)'],['Kernel','Long Kernel, KSU fork'],['Supported device','Galaxy A51 4G'],['IceReborn','Version 1.0'],['Known issues','None']],
    url:DL+'a51-crybon',
    archive:[['3.0','a51-crybon-v3'],['2.0','a51-crybon-v2'],['1.0','a51-crybon-v1']],
@@ -1457,6 +1456,14 @@ document.getElementById('panel').addEventListener('click',function(ev){var b=ev.
    features:['Full Galaxy AI','Secure Folder','Motion Photo','Horizon Lock','IceReborn','Outdoor Mode','Extra Brightness','Battery Health','AppLock','Private Album'],
    log:[['Fixed',['ESIM overlay','Dual SIMs','OMX','NFC','NFC tab crashing in Settings','Lock screen delay','Camera app crashing','Hyperlapse UHD','HDR','FOD','Forced reboots and overheating','SSRM warning','Bluetooth media and calling','Overlay','Native Portrait mode (no A51 spoof needed)','VNDK mismatch warning','GPU Watch','Playback codec (Telegram and Reddit)','DeX and Smart View','Private Album','Deep sleep apps','SDHMS','Motion Photo','Night Mode','0.5x camera']],['Added',['S24 Ultra interactive wallpapers','IceReborn V1.0']],['Miscellaneous',['FRP (Factory Reset Protection) bypass','OpenGL','Signature turned off','All apps whitelisted in priv-app','Object Capture','Fully working camera','Native A2DP','Outdoor Mode','Battery Health in Settings','Live Blur is off (optional to turn on via the WinterHide module)','Extra Brightness','All apps supported in Dual Messenger','App Lock and stock Device Care','Reboot to Recovery quick settings tile','Auto confirm for 4-digit PIN','Private Album without encryption (saved in the Gallery data folder)','Increased vendor partition size','Vendor ext4','Horizon Lock']],['Patched',['Flag security','Compatibility','Screenshot detection','Secure Folder','Knox','Samsung Health','Device status set to Official']],['Camera',['Macro, Night and Food camera modes','Pro Video FHD 120 FPS','Pro Video UHD 60 FPS','Video UHD 60 FPS support'],'items']],
    notes:['No one is allowed to use this base without permission.','Not recommended for devices with 4 GB of RAM.','If TWRP shows a system_root error, ignore it.','Not all AI features will work. Some are locked due to hardware limits, such as Photo Remaster.','Live Blur is disabled. It can optionally be enabled using the {WH}.','A clean flash is required.','The system partition is read-only.','The ROM needs time to settle after the first boot.','If you use a screen protector, enable \u201cIncrease touch sensitivity\u201d in Settings before adding a fingerprint (FOD).','Galaxy AI is active in this base. On devices with 4 GB or 6 GB of RAM, turning it off with the {WH} is recommended.']
+  },
+  'a51|OBSIDIAN':{
+   spec:[['Release','Version 2.0 Stable'],['Base','Galaxy S21 FE (One UI 7.0)'],['Kernel','LongPlus 26 Dec 2026'],['Supported device','Galaxy A51 4G'],['IceReborn','Version 1.0'],['Known issues','None']],
+   url:DL+'a51-obsidian',
+   archive:[['1.0 (Vanilla Edition)','a51-vanilla']],
+   features:['Extra Brightness','Outdoor Mode','New boot animation','S21 Ultra wallpaper','High-end animations','IceReborn app','Fully working camera','Secure Folder','Battery Health'],
+   log:[['General',['Renamed from Vanilla Edition to Obsidian Edition']],['Fixed',['Object Capture','Native Portrait mode (no A51 spoof needed)']],['Added',['IceReborn V1.0']],['Miscellaneous',['Native A2DP','Auto confirm for 4-digit PIN','All apps supported in Dual Messenger','S21 FE device image','New installer','Reboot to Recovery quick settings tile','Vought Project boot animation']],['Patched',['Device status set to Official']]],
+   notes:['No one is allowed to use this base without permission.','If TWRP shows a system_root error, ignore it.','Obsidian Edition is highly recommended.',['A clean flash is recommended, but you can dirty flash over Vanilla V1.0:',['Flash V2.0.','Format Dalvik and Cache.','Reboot system.','Clear data and cache of the Camera app and the Settings app, then force stop both.','Sign out from your Samsung account.','Reboot system.','Sign in to your Samsung account again.','Done.']],'The system partition is read-only.','The ROM needs time to settle after the first boot.','If you use a screen protector, enable \u201cIncrease touch sensitivity\u201d in Settings before adding a fingerprint (FOD).','Live Blur is disabled in the ROM. To enable it, use the {WH}, but only if you have 6 GB or 8 GB of RAM.']
   },
    'a12f|STANDARD':{
     spec:[['Release','Version 3.0 Stable'],['Base','A356E (One UI 8.5)'],['Kernel','MaowzzaKernel V2'],['Supported device','Galaxy A127X'],['Known issues','None']],
@@ -1486,13 +1493,6 @@ document.getElementById('panel').addEventListener('click',function(ev){var b=ev.
     log:[['Fixed',['KSU fork APK','Audio']],['Added',['S23 Ultra wallpapers','Battery Health','Outdoor Mode','Extra Brightness','DeX','HomeUp, LockStar and FineLock APKs']],['Patched',['Knox','Compatibility']],['Miscellaneous',['Modern Android splash screen','ROM info shown in the build number','Screenshot detection prevention']]],
     notes:COMMON_NOTES.concat(['If you have problems with Portrait mode, spoof the device to A51 using the {WH}.'])
    },
-  'a51|VANILLA':{
-   spec:[['Release','Version 1.0 Stable'],['Base','Galaxy S21 FE (One UI 7.0)'],['Kernel','Long Kernel, KSU fork'],['Supported device','Galaxy A51 4G'],['Known issues','None']],
-   url:DL+'a51-vanilla',
-   features:['Outdoor Mode','Extra Brightness','S21 Ultra wallpaper','High-end animations','Fully working camera','Native Secure Folder','Battery Health','And much more'],
-   log:[['Fixed',['Notch','Vendor mismatch','SSRM warning','Recent apps going black','Force restart','NFC','Hyperlapse','Camera crash after one picture','Night mode','Camera zoom','Bluetooth calling']],['Added',['S21 Ultra wallpapers','High-end animations','Macro, Night and Food camera modes','Pro Video FHD 120 FPS','Pro Video UHD 60 FPS','UHD 60 FPS video support','Special Edition wallpapers','Network speedmeter']],['Patched',['Secure Folder','Flag Security','Knox']],['Miscellaneous',['Live Blur is off','Uninstallable Samsung Messages','Outdoor Mode','Battery Health','Extra Brightness','Modern Android splash screen','Full Knox patch','Screenshot detection prevention','AppLock and stock Device Care']],['Untested',['Smart View','DeX']]],
-   notes:['No one is allowed to use this base without permission.','If TWRP shows a system_root error, ignore it.','A clean flash is required.','The system partition is read-only.','The ROM needs time to settle after the first boot.','If you have problems with Portrait mode, spoof the device to A51 using the {WH}.']
-  },
   'a51|UN1CA':{
    spec:[['Release','Version 1.0 Stable'],['UN1CA','Version 3.0.1'],['Base','Galaxy S22 (One UI 8.0)'],['Kernel','Long Kernel, KSU fork'],['Supported device','Galaxy A51 4G'],['Known issues','NFC']],
    url:DL+'a51-un1ca',
@@ -1583,7 +1583,7 @@ EI['a12f|SATURN']=Object.assign({},EI['a51|SATURN'],{spec:[['Release','Version 1
   var feats=I.features.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
   var log=typeof I.log==='string'?'<p class="cr" style="color:var(--ink);font-weight:600">'+esc(I.log)+'</p>':(I.log||[]).map(function(g,i){var c=g[1].length;return '<details'+(i===0?' open':'')+'><summary><span>'+esc(g[0])+'</span><span class="n">'+c+(g[2]?' '+g[2]:(c===1?' change':' changes'))+'</span></summary><ul>'+li(g[1])+'</ul></details>'}).join('');
   function sec(t,b){return '<div class="ds"><h3>'+t+'</h3><div>'+b+'</div></div>'}
-  var notes=I.notes.map(function(n){return '<li>'+esc(n).replace('{WH}',wh)+'</li>'}).join('');
+  var notes=I.notes.map(function(n){if(Array.isArray(n))return '<li>'+esc(n[0]).replace('{WH}',wh)+'<ol class="sub">'+n[1].map(function(t){return '<li>'+esc(t).replace('{WH}',wh)+'</li>'}).join('')+'</ol></li>';return '<li>'+esc(n).replace('{WH}',wh)+'</li>'}).join('');
   return '<div class="dl-top"><dl class="dl-card dl-spec">'+spec+'</dl>'
    +'<div class="dl-card dl-get"><div><p class="lab">Latest release</p><p class="big">'+esc(I.spec[0][1])+'</p><p class="sub">'+(I.url?(I.url.indexOf(DL)===0?'Direct Link':I.url.indexOf('pixeldrain')>-1?'Pixeldrain Link':I.url.indexOf('drive.google')>-1?'Google Drive Link':I.url.indexOf('mega.nz')>-1?'MEGA Link':'External Link'):'Download link coming soon')+'</p></div>'
    +'<div class="btns">'+(I.url?'<a class="btn solid" href="'+I.url+'"'+(I.url.indexOf(DL)===0?'':' target="_blank" rel="noopener noreferrer"')+'>Download</a>':'<span class="btn solid off" aria-disabled="true">Coming soon</span>')+''+guide+'</div></div></div>'
@@ -1600,7 +1600,7 @@ EI['a12f|SATURN']=Object.assign({},EI['a51|SATURN'],{spec:[['Release','Version 1
   var d=D[k],e=_l[n];document.title=(k==='9611'?'Vought Project: Exynos 9611':'Vought Project: '+e[0]+' Edition');
   body.classList.add('fading');
   setTimeout(function(){
-   det.innerHTML='<div class="wrap"><a class="wiki-back" href="#top" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to home</a>'+(k==='9611'?'':(function(){var B=({a51:{STANDARD:BAN,CRYSTAL:BAN_A51_CRYSTAL,CRYBON:BAN_A51_CRYBON,SATURN:BAN_A51_SATURN,VANILLA:BAN_A51_VANILLA,UN1CA:BAN_A51_UN1CA,CUPID:BAN_A51_CUPID},a12f:{STANDARD:BAN12,CRYSTAL:BAN_A12_CRYSTAL,CRYBON:BAN_A12_CRYBON,SATURN:BAN_A12_SATURN,VANILLA:BAN_A12_VANILLA,CUPID:BAN_A12_CUPID},a35:{STANDARD:BAN35,CRYSTAL:BAN_A35_CRYSTAL,CRYBON:BAN_A35_CRYBON,'VANILLA EXTENDED':BAN_A35_VEXT}}[k]||{})[e[0]];return B?'<div class="dbanner img"><img src="'+B+'" alt="'+esc(e[0])+' Edition '+esc(d.name)+' banner"></div>':'<div class="dbanner">Banner placeholder</div>'})())+((k==='9611'||EI[k+'|'+e[0]])?'':'<h2>'+esc(e[0])+'</h2><p class="dmeta">'+esc(d.name)+' \u00b7 '+(lg?'End of life':'Version '+(e[2]||'0.0.0'))+'</p>')+detailBody(k,e,lg)+'</div>';
+   det.innerHTML='<div class="wrap"><a class="wiki-back" href="#top" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to home</a>'+(k==='9611'?'':(function(){var B=({a51:{STANDARD:BAN,CRYSTAL:BAN_A51_CRYSTAL,CRYBON:BAN_A51_CRYBON,SATURN:BAN_A51_SATURN,OBSIDIAN:BAN_A51_OBSIDIAN,UN1CA:BAN_A51_UN1CA,CUPID:BAN_A51_CUPID},a12f:{STANDARD:BAN12,CRYSTAL:BAN_A12_CRYSTAL,CRYBON:BAN_A12_CRYBON,SATURN:BAN_A12_SATURN,VANILLA:BAN_A12_VANILLA,CUPID:BAN_A12_CUPID},a35:{STANDARD:BAN35,CRYSTAL:BAN_A35_CRYSTAL,CRYBON:BAN_A35_CRYBON,'VANILLA EXTENDED':BAN_A35_VEXT}}[k]||{})[e[0]];return B?'<div class="dbanner img"><img src="'+B+'" alt="'+esc(e[0])+' Edition '+esc(d.name)+' banner"></div>':'<div class="dbanner">Banner placeholder</div>'})())+((k==='9611'||EI[k+'|'+e[0]])?'':'<h2>'+esc(e[0])+'</h2><p class="dmeta">'+esc(d.name)+' \u00b7 '+(lg?'End of life':'Version '+(e[2]||'0.0.0'))+'</p>')+detailBody(k,e,lg)+'</div>';
    body.classList.add('in-detail');
    window.scrollTo({top:0,behavior:'instant'});
    requestAnimationFrame(function(){requestAnimationFrame(function(){det.classList.add('show');anim=false})});
@@ -2330,79 +2330,5 @@ else if(h==='#devices')to='/devices';
 else if(P==='devices'&&h.charAt(0)==='#'&&h.length>1&&!/^#(wiki|admin)/.test(h))to=h==='#top'?'/':'/'+h;
 else return;
 e.preventDefault();e.stopImmediatePropagation();location.href=to},true)</script>
-<!-- holiday-theme:start (delete this block after the season) -->
-<style>
-body>nav{background:color-mix(in srgb,var(--bg) 88%,transparent)}
-#xSnow{position:fixed;top:0;left:0;width:100%;height:100%;height:100lvh;pointer-events:none;z-index:9}
-#xToggle{justify-self:start;font:600 .8rem var(--font);padding:8px 14px;margin-top:14px;background:none;border:1px solid currentColor;border-radius:2px;color:inherit;cursor:pointer}
-</style>
-<script>
-(function(){
-
-/* snow resting on the header logo, traced from the real letter and icon shapes */
-(function(){
-var brand=document.querySelector('nav .brand');if(!brand)return;
-var S=4,P=10,cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');brand.style.position='relative';
-function draw(){
- cv.remove();var r=brand.getBoundingClientRect();if(!r.width)return;
- var W=Math.ceil(r.width)+P*2,H=Math.ceil(r.height)+P*2,m=document.createElement('canvas'),q=m.getContext('2d',{willReadFrequently:true});
- m.width=W*S;m.height=H*S;q.scale(S,S);
- var cs=getComputedStyle(brand),rg=document.createRange();q.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
- brand.childNodes.forEach(function(t){if(t.nodeType!==3)return;for(var i=0;i<t.length;i++){var ch=t.data[i];if(!ch.trim())continue;rg.setStart(t,i);rg.setEnd(t,i+1);
-  var b=rg.getBoundingClientRect(),k=q.measureText(ch),a=k.fontBoundingBoxAscent,d=k.fontBoundingBoxDescent;q.fillText(ch,b.left-r.left+P,b.top-r.top+P+(b.height-a-d)/2+a)}});
- var img=brand.querySelector('img');if(img&&img.naturalWidth){var ib=img.getBoundingClientRect();q.drawImage(img,ib.left-r.left+P,ib.top-r.top+P,ib.width,ib.height)}
- var px;try{px=q.getImageData(0,0,m.width,m.height).data}catch(e){return}
- var top=[];for(var x=0;x<m.width;x++){top[x]=null;for(var y=0;y<m.height;y++)if(px[(y*m.width+x)*4+3]>110){top[x]=y;break}}
- cv.width=m.width;cv.height=m.height;cv.style.cssText='position:absolute;left:'+-P+'px;top:'+-P+'px;width:'+W+'px;height:'+H+'px;pointer-events:none';
- var g=cv.getContext('2d');
- function cap(a,b){var n=b-a;if(n<S*1.5)return;var up=[],lo=[];
-  for(var x=a;x<=b;x++){var s=0,c=0;for(var j=-8;j<=8;j++){var v=top[x+j];if(v!=null&&x+j>=a&&x+j<=b){s+=v;c++}}
-   var y=s/c,e=Math.pow(Math.sin(Math.PI*(x-a+1)/(n+2)),.28),lump=1+.16*Math.sin(x/13)+.1*Math.sin(x/4.1+2);
-   up.push([x,y-2.6*S*e*lump]);lo.push([x,y+S*(.15+.45*e*Math.max(0,Math.sin(x/7.7+1)))])}
-  g.beginPath();up.concat(lo.reverse()).forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.closePath();
-  var lowest=Math.max.apply(null,lo.map(function(p){return p[1]})),f=g.createLinearGradient(0,lowest-5*S,0,lowest);f.addColorStop(0,'#fff');f.addColorStop(1,'#d3e2f1');
-  g.lineJoin='round';g.strokeStyle='rgba(84,112,145,.75)';g.lineWidth=S*.65;g.stroke();g.fillStyle=f;g.fill()}
- /* one cap per ledge: break at gaps and at sharp height changes */
- var st=null;for(var x=0;x<=m.width;x++){var v=x<m.width?top[x]:null;
-  if(st!==null&&(v==null||Math.abs(v-top[x-1])>S*1.6)){cap(st,x-1);st=null}
-  if(st===null&&v!=null)st=x}
- brand.appendChild(cv)}
-document.fonts.load('800 15px Montserrat').then(draw,draw);document.fonts.ready.then(draw);
-var im=brand.querySelector('img');im&&im.addEventListener('load',draw);addEventListener('load',draw);addEventListener('resize',draw);
-})();
-var c=document.createElement('canvas');c.id='xSnow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
-var g=c.getContext('2d'),W,H,F=[],raf=0,last=0,base=0,storm=0;
-function R(a,b){return a+Math.random()*(b-a)}
-/* tiny lopsided grains, drawn once each */
-function sprite(dk){var o=document.createElement('canvas');o.width=o.height=16;var q=o.getContext('2d');q.beginPath();
- for(var k=0;k<6;k++){var a=k*1.047+R(-.3,.3),r=R(3.5,7);q.lineTo(8+Math.cos(a)*r,8+Math.sin(a)*r)}
- q.closePath();q.fillStyle=dk?'#fff':'#4a7099';q.fill();return o}
-var S={d:[],l:[]};for(var i=0;i<8;i++){S.d.push(sprite(1));S.l.push(sprite(0))}
-/* z is depth: far grains are smaller, slower and fainter */
-function flake(y){var z=Math.random();z*=z;return{x:R(0,W),y:y,z:z,s:1.8+z*3.4,v:18+z*40,p:R(0,6),i:Math.random()*8|0}}
-function tick(t){var dt=Math.min((t-last)/1000,.05)||0;last=t;g.clearRect(0,0,W,H);
- var p=true?Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-H))):0;
- storm+=(p-storm)*Math.min(1,dt*.8);
- var want=Math.round(base*(1+storm*2.5));while(F.length<want)F.push(flake(-R(8,H*.5)));
- var gust=storm*storm*190+Math.pow(Math.max(0,Math.sin(t/4300)*Math.sin(t/2900)),2)*70,set=document.documentElement.getAttribute('data-theme')==='dark'?S.d:S.l;
- for(var j=0;j<F.length;j++){var f=F[j];f.y+=f.v*(1+storm*2.6)*dt;f.x+=(Math.sin(t/1600+f.p)*7+gust*(.4+f.z))*dt;
-  if(f.y>H+8){if(F.length>want){F.splice(j--,1);continue}F[j]=f=flake(-8)}if(f.x>W+8)f.x=-8;if(f.x<-8)f.x=W+8;
-  g.globalAlpha=set===S.l?.65+f.z*.35:.4+f.z*.5;var z=set===S.l?f.s*1.35:f.s;g.drawImage(set[f.i],f.x,f.y,z,z)}
- raf=requestAnimationFrame(tick)}
-var lastW=0;
-/* phone toolbars fire resize while scrolling: keep the flakes unless the width really changes */
-function size(){var d=Math.min(devicePixelRatio||1,2),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
- if(W===lastW)return;lastW=W;F=[];base=Math.min(160,W/8|0);for(var i=0;i<base;i++)F.push(flake(R(0,H)))}
-var on=true;
-try{var v=localStorage.getItem('vp-snow');if(v)on=v==='1'}catch(e){}
-var btn=document.createElement('button'),foot=document.querySelector('footer');btn.id='xToggle';btn.type='button';
-function apply(){cancelAnimationFrame(raf);last=0;g.clearRect(0,0,W,H);if(on)raf=requestAnimationFrame(tick);btn.textContent=on?'Turn snow off':'Turn snow on'}
-btn.onclick=function(){on=!on;try{localStorage.setItem('vp-snow',on?'1':'0')}catch(e){}apply()};
-if(foot)(foot.querySelector('.copyright')||foot).appendChild(btn);
-addEventListener('resize',size);
-size();apply();
-})();
-</script>
-<!-- holiday-theme:end -->
 </body>
 </html>
